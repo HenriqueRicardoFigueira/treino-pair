@@ -1,59 +1,147 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🎯 Treino Pair Programming - Especialista II PHP (Laravel)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## 📋 Objetivo
 
-## About Laravel
+Este projeto foi criado como ambiente de treinamento de **pair programming** para avaliação de candidatos 
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+O sistema contém **problemas reais e intencionais**, pensados para serem resolvidos em sessões de pair programming, avaliando:
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- 🧠 **Raciocínio** - Capacidade de identificar problemas e propor soluções
+- 💬 **Comunicação** - Clareza ao explicar decisões técnicas
+- ✨ **Qualidade de código** - Aplicação de boas práticas e padrões
+- 🚀 **Conhecimento de Laravel** - Domínio do framework e suas ferramentas
+- 🔧 **Capacidade de refatoração** - Transformar código legado em código limpo
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## 🚀 Como rodar
 
-## Learning Laravel
+```bash
+# Instalar dependências (se necessário)
+composer install
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+# Rodar migrations
+php artisan migrate
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+# Iniciar servidor
+php artisan serve
+```
 
-## Laravel Sponsors
+O servidor estará disponível em `http://localhost:8000`
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## 📦 Restrições técnicas
 
-### Premium Partners
+- ✅ Laravel 10+ (PHP 8.2+)
+- ✅ SQLite como banco de dados
+- ✅ Não recriar o projeto
+- ✅ Não mexer no setup de instalação
+- ✅ Manter Laravel funcional
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## 🧩 Domínio do sistema
 
-## Contributing
+Sistema simples de **Pedidos** com as seguintes entidades:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+- **Customer** (Cliente)
+- **Order** (Pedido)
 
-## Code of Conduct
+### Relacionamentos
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+- `Customer` hasMany `Orders`
+- `Order` belongsTo `Customer`
 
-## Security Vulnerabilities
+## 🛠️ Desafios identificados
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 1️⃣ Migrations e Models
 
-## License
+**Problema:** Campos genéricos demais nas tabelas (`data`, `info`, `extra`)
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+**Localização:** 
+- `database/migrations/*_create_customers_table.php`
+- `database/migrations/*_create_orders_table.php`
+
+**Marcação:** `// TODO: refatorar - campos genéricos demais`
+
+---
+
+### 2️⃣ Controller propositalmente ruim
+
+**Problema:** Validação, regra de negócio e persistência no mesmo método. Métodos longos e difíceis de ler.
+
+**Localização:** `app/Http/Controllers/OrderController.php`
+
+**Marcação:** `// TODO: refatorar`
+
+**Pontos a melhorar:**
+- Extrair validação para FormRequest
+- Mover regras de negócio para Service ou Model
+- Separar persistência em Repository ou Service
+- Quebrar métodos longos em métodos menores
+
+---
+
+### 3️⃣ Bug intencional
+
+**Problema:** Permite criação de pedidos com valor negativo. Não lança exception, apenas retorna mensagem.
+
+**Localização:** `app/Http/Controllers/OrderController.php` (métodos `store` e `update`)
+
+**Marcação:** `// TODO: corrigir bug`
+
+**Comportamento atual:**
+- Aceita valores negativos na validação
+- Retorna apenas mensagem de erro, não lança exception
+- Não impede a criação/atualização efetivamente
+
+---
+
+### 4️⃣ Problema de performance (N+1)
+
+**Problema:** Endpoint `/orders` gerando N+1 queries ao buscar clientes.
+
+**Localização:** `app/Http/Controllers/OrderController.php` (método `index`)
+
+**Marcação:** `// TODO: otimizar query`
+
+**Como identificar:**
+- Verificar logs de queries no Laravel Debugbar ou Telescope
+- Cada pedido faz uma query separada para buscar o cliente
+
+---
+
+### 5️⃣ Regra de negócio frágil
+
+**Problema:** Status do pedido como string permite qualquer valor.
+
+**Localização:** 
+- `database/migrations/*_create_orders_table.php`
+- `app/Http/Controllers/OrderController.php`
+
+**Marcação:** `// TODO: usar Enum`
+
+**Problemas:**
+- Não há validação de valores permitidos
+- Permite typos e valores inválidos
+- Dificulta manutenção e refatoração
+
+---
+
+### 6️⃣ Testes ausentes
+
+**Problema:** Não há testes automatizados para o sistema.
+
+**Localização:** `tests/`
+
+**Marcação:** `// TODO: adicionar testes`
+
+**O que testar:**
+- Criação de pedidos
+- Validações
+- Relacionamentos
+- Regras de negócio
+- Bugs conhecidos
+
+---
+
+## 🎓 Recursos úteis
+
+- [Laravel Documentation](https://laravel.com/docs)
+- [Laravel Best Practices](https://github.com/alexeymezenin/laravel-best-practices)
+- [PHP The Right Way](https://phptherightway.com/)
