@@ -1,4 +1,4 @@
-# 🎯 Treino Pair Programming - Especialista II PHP (Laravel)
+# 🎯 Treino Pair Programming
 
 ## 📋 Objetivo
 
